@@ -1,637 +1,222 @@
 
-:root {
-  --sky: #73c9ef;
-  --sky-light: #b8e9fa;
-  --orange: #f49b32;
-  --blue: #369bd0;
-  --green: #42a96a;
-  --purple: #9872ce;
-  --red: #df6a54;
-  --teal: #35a9a0;
-  --cream: #fff4d8;
-  --gold: #f4c34d;
-  --ink: #59402d;
-}
-
 * {
   box-sizing: border-box;
   -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100%;
+  background: #f5e8ca;
   font-family: Tahoma, Arial, sans-serif;
-  color: var(--ink);
-  background: #f5e8c9;
+}
+
+body {
+  overflow-x: hidden;
 }
 
 button {
   font: inherit;
-  border: none;
+  border: 0;
   cursor: pointer;
 }
 
 button:active {
-  transform: scale(.96);
+  transform: scale(.97);
 }
 
 .hidden {
   display: none !important;
 }
 
-/* خوش‌آمدگویی */
+/* صفحه اصلی */
 
-.welcome-screen {
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+.menu-screen {
+  width: 100%;
   min-height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 25px;
-  text-align: center;
-  background: linear-gradient(#73c9ef, #c8eff9 65%, #f5e8c9);
+  align-items: flex-start;
+  background: #79c9e9;
 }
 
-.welcome-content {
-  width: 100%;
-  max-width: 380px;
-}
-
-.treasure-logo {
-  width: 125px;
-  height: 125px;
-  margin: auto;
-  display: grid;
-  place-items: center;
-  border-radius: 35px;
-  font-size: 70px;
-  background: linear-gradient(145deg, #ffd968, #e99b26);
-  border: 6px solid #fff1bd;
-  box-shadow: 0 9px 0 #bd7825;
-}
-
-.welcome-content h1 {
-  font-size: 35px;
-  color: #82501f;
-  margin: 25px 0 8px;
-}
-
-.welcome-content p {
-  color: #725b40;
-  margin-bottom: 30px;
-}
-
-.primary-btn {
-  width: 85%;
-  padding: 16px;
-  color: white;
-  font-weight: bold;
-  font-size: 18px;
-  border-radius: 17px;
-  background: linear-gradient(#ffb64f, #ec8627);
-  box-shadow: 0 6px 0 #b9631c;
-}
-
-/* برنامه اصلی */
-
-.app {
-  max-width: 600px;
-  min-height: 100vh;
-  margin: auto;
-  padding: 12px;
-  overflow: hidden;
-  background: linear-gradient(#f7edda, #f3e4c3);
-}
-
-.topbar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 9px;
-  padding: 4px 0 12px;
-}
-
-.top-item,
-.currency,
-.icon-btn {
-  min-height: 43px;
-  border-radius: 14px;
-  background: white;
-  color: var(--ink);
-  box-shadow: 0 3px 0 #dfc99e;
-}
-
-.top-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  padding: 8px 12px;
-  font-size: 12px;
-}
-
-.currency {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 5px 10px;
-}
-
-.currency strong {
-  color: #a56b13;
-}
-
-.currency button {
-  width: 25px;
-  height: 25px;
-  color: white;
-  border-radius: 50%;
-  background: var(--orange);
-}
-
-.icon-btn {
-  width: 43px;
-  font-size: 20px;
-}
-
-/* تصویر ماجراجویی */
-
-.adventure-scene {
-  height: 270px;
+.menu-art {
   position: relative;
+  width: min(100%, 460px);
+  aspect-ratio: 4 / 7;
   overflow: hidden;
-  border: 4px solid white;
-  border-radius: 22px;
-  background: linear-gradient(#68c5ed 0%, #b8e9f4 70%, #8ccf79 100%);
-  box-shadow: 0 5px 0 #d9c69e;
+  flex-shrink: 0;
 }
 
-.scene-sky {
+.menu-background {
   position: absolute;
-  inset: 0 0 45%;
-}
-
-.sun {
-  position: absolute;
-  width: 55px;
-  height: 55px;
-  top: 22px;
-  left: 25px;
-  border-radius: 50%;
-  background: #ffda61;
-  box-shadow: 0 0 0 9px #ffe7a044;
-}
-
-.cloud {
-  position: absolute;
-  width: 72px;
-  height: 23px;
-  border-radius: 30px;
-  background: white;
-}
-
-.cloud::before,
-.cloud::after {
-  content: "";
-  position: absolute;
-  bottom: 5px;
-  border-radius: 50%;
-  background: white;
-}
-
-.cloud::before {
-  width: 32px;
-  height: 32px;
-  left: 12px;
-}
-
-.cloud::after {
-  width: 25px;
-  height: 25px;
-  right: 12px;
-}
-
-.cloud-a {
-  top: 35px;
-  right: 35px;
-}
-
-.cloud-b {
-  top: 80px;
-  left: 120px;
-  transform: scale(.7);
-}
-
-.bird {
-  position: absolute;
-  top: 25px;
-  right: 48%;
-  font-size: 20px;
-}
-
-.scene-mountains {
-  position: absolute;
-  bottom: 48px;
-  left: -20px;
-  width: 110%;
-  height: 100px;
-  background: #80bd78;
-  clip-path: polygon(0 100%, 20% 20%, 35% 75%, 55% 0, 75% 72%, 90% 25%, 100% 100%);
-}
-
-.palace {
-  position: absolute;
-  bottom: 35px;
-  left: 50%;
-  width: 170px;
-  height: 145px;
-  transform: translateX(-50%);
-}
-
-.palace-building {
-  position: absolute;
-  bottom: 0;
+  inset: 0;
   width: 100%;
-  height: 100px;
-  display: flex;
-  justify-content: space-evenly;
-  align-items: center;
-  background: #f4d39a;
-  border: 4px solid #b77c43;
-  border-radius: 8px 8px 0 0;
-}
-
-.palace-roof {
-  position: absolute;
-  top: 35px;
-  left: -10px;
-  width: 190px;
-  height: 18px;
-  background: #b8783f;
-  border-radius: 5px;
-}
-
-.palace-dome {
-  position: absolute;
-  top: 0;
-  left: 55px;
-  width: 60px;
-  height: 65px;
-  background: #e8ad55;
-  border-radius: 50% 50% 0 0;
-  border: 3px solid #b8783f;
-}
-
-.palace-window {
-  width: 24px;
-  height: 35px;
-  background: #67b9d1;
-  border: 3px solid #a56c38;
-  border-radius: 13px 13px 0 0;
-}
-
-.palace-door {
-  position: absolute;
-  bottom: 0;
-  left: 65px;
-  width: 37px;
-  height: 51px;
-  background: #8c5632;
-  border-radius: 18px 18px 0 0;
-}
-
-.hero-character {
-  position: absolute;
-  z-index: 3;
-  bottom: 33px;
-  font-size: 48px;
-}
-
-.hero-one {
-  left: 12px;
-}
-
-.hero-two {
-  right: 12px;
-}
-
-.scene-ground {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  height: 40px;
-  background: #6fae56;
-}
-
-.scene-caption {
-  position: absolute;
-  z-index: 4;
-  top: 8px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  text-shadow: 0 1px 2px white;
-}
-
-.scene-caption h2 {
-  margin: 0;
-  color: #80501e;
-  font-size: 20px;
-}
-
-.scene-caption p {
-  margin: 5px;
-  color: #674b2c;
-  font-size: 12px;
-}
-
-/* پیشرفت مرحله */
-
-.progress-card {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 15px 0;
-  padding: 12px;
-  background: white;
-  border: 2px solid #eddbb5;
-  border-radius: 15px;
-}
-
-.progress-card > div:first-child {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  white-space: nowrap;
-  font-size: 11px;
-}
-
-.progress-card strong {
-  font-size: 17px;
-  color: #bd781e;
-}
-
-.progress-track {
-  flex: 1;
-  height: 12px;
-  overflow: hidden;
-  background: #eee5d3;
-  border-radius: 20px;
-}
-
-.progress-fill {
-  width: 0;
   height: 100%;
-  background: linear-gradient(90deg, #76c96e, #36a45b);
-  border-radius: 20px;
+  display: block;
+  object-fit: fill;
+  user-select: none;
+  pointer-events: none;
 }
 
-#progressText {
-  font-size: 11px;
-  font-weight: bold;
+/* دکمه‌های نامرئی روی تصویر */
+
+.hotspot {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 18px;
+  touch-action: manipulation;
+  outline: none;
 }
 
-/* دکمه‌های منو */
+/* محدوده پروفایل */
 
-.main-menu {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+.profile {
+  left: 3%;
+  top: 1%;
+  width: 36%;
+  height: 8.5%;
 }
 
-.menu-button {
-  min-height: 110px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  color: white;
-  border-radius: 17px;
-  border: 3px solid #ffffff99;
-  box-shadow: 0 5px 0 #00000020;
-  text-shadow: 0 1px 2px #00000033;
+/* محدوده سکه */
+
+.coins {
+  left: 56%;
+  top: 1%;
+  width: 28%;
+  height: 6%;
 }
 
-.menu-icon {
-  font-size: 29px;
+/* تنظیمات */
+
+.settings {
+  left: 86%;
+  top: 1%;
+  width: 12%;
+  height: 7%;
 }
 
-.menu-label {
-  font-size: 16px;
-  font-weight: bold;
+/* شروع بازی */
+
+.start {
+  left: 21%;
+  top: 44.8%;
+  width: 58%;
+  height: 10%;
 }
 
-.menu-button small {
-  font-size: 10px;
-  opacity: .9;
+/* بازی روزانه */
+
+.daily {
+  left: 21%;
+  top: 55.8%;
+  width: 58%;
+  height: 8.5%;
 }
 
-.menu-orange {
-  background: linear-gradient(#ffbd55, #ee8c2c);
+/* استاد کلمه */
+
+.master {
+  left: 21%;
+  top: 65%;
+  width: 58%;
+  height: 8.5%;
 }
 
-.menu-blue {
-  background: linear-gradient(#65c6eb, #278fc5);
+/* سه دکمه پایین */
+
+.shop {
+  left: 13%;
+  top: 83%;
+  width: 24%;
+  height: 13%;
 }
 
-.menu-green {
-  background: linear-gradient(#72c98a, #319d5c);
+.free {
+  left: 38%;
+  top: 83%;
+  width: 24%;
+  height: 13%;
 }
 
-.menu-purple {
-  background: linear-gradient(#b38cde, #8461bd);
+.stats {
+  left: 63%;
+  top: 83%;
+  width: 24%;
+  height: 13%;
 }
 
-.menu-red {
-  background: linear-gradient(#f58e76, #d95c4e);
-}
+/* افکت لمس برای بررسی و استفاده */
 
-.menu-teal {
-  background: linear-gradient(#65c9c0, #299a91);
+.hotspot:active {
+  background: #ffffff22;
+  outline: 2px solid #ffffff88;
 }
 
 /* صفحات داخلی */
 
 .content-page {
-  margin-top: 15px;
+  width: min(100% - 24px, 460px);
   min-height: 300px;
-  padding: 13px;
+  margin: 16px auto;
+  padding: 15px;
   background: #fffaf0;
   border: 2px solid #e8d5a9;
-  border-radius: 18px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px #76552a20;
 }
 
-.page-header,
-.game-header {
+.page-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 
 .page-header h2 {
   flex: 1;
-  font-size: 18px;
-  color: #8a5929;
+  font-size: 17px;
+  color: #82501f;
+  text-align: center;
 }
 
 .back-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  padding: 10px 13px;
   color: white;
-  font-size: 19px;
   background: #9c805e;
+  border-radius: 11px;
+  font-size: 13px;
 }
 
-.header-coins {
-  font-size: 13px;
+.coin-display {
   color: #a56b13;
+  font-weight: bold;
+  font-size: 13px;
 }
 
 .page-content {
-  padding: 12px 0;
+  padding: 15px 0;
+  line-height: 2;
 }
 
-.app-footer {
-  text-align: center;
-  padding: 22px 0 10px;
-  font-size: 11px;
-  color: #9c896a;
-}
-
-/* محیط بازی */
-
-.game-screen {
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: 20px;
-  background: #fffaf0;
-  border: 2px solid #e9d8b5;
-}
-
-.game-header {
-  font-weight: bold;
-}
-
-.game-status {
-  display: flex;
-  justify-content: space-between;
-  margin: 18px 0;
-  font-size: 13px;
-}
-
-.word-boards {
-  display: grid;
-  gap: 12px;
-}
-
-.word-board {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
-  min-height: 55px;
-  padding: 10px;
-  border-radius: 12px;
-  background: #f4e8cc;
-}
-
-.word-cell {
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 40px;
-  color: #76512c;
-  background: white;
-  border-bottom: 4px solid #d5b477;
-  border-radius: 8px;
-  font-size: 18px;
-  font-weight: bold;
-}
-
-.word-cell.filled {
-  background: #d7f0d7;
-  border-color: #69ae69;
-}
-
-.current-word {
-  min-height: 48px;
-  margin: 16px 0;
-  display: grid;
-  place-items: center;
-  border: 2px dashed #d9bd80;
-  border-radius: 12px;
-  font-size: 21px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-.letter-wheel {
-  min-height: 190px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-content: center;
-  gap: 12px;
-  padding: 20px;
-  border-radius: 50%;
-  background: #f1e4c5;
-}
-
-.letter {
-  width: 53px;
-  height: 53px;
-  color: white;
-  font-size: 23px;
-  font-weight: bold;
-  border-radius: 50%;
-  background: linear-gradient(#f5b64b, #d88b2d);
-  border: 3px solid #fff1c8;
-  box-shadow: 0 4px 0 #ad6d24;
-  touch-action: manipulation;
-}
-
-.letter.selected {
-  background: #48a56c;
-}
-
-.game-tools {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin-top: 15px;
-}
-
-.game-tools button {
-  padding: 11px 3px;
-  color: #75552f;
-  font-size: 11px;
-  border-radius: 11px;
-  background: #f3e2bd;
-}
-
-.clear-btn {
-  width: 100%;
-  margin-top: 12px;
-  padding: 12px;
-  color: white;
-  font-weight: bold;
-  border-radius: 12px;
-  background: #9c805e;
-}
-
-@media (max-width: 360px) {
-  .adventure-scene {
-    height: 240px;
+@media (min-width: 600px) {
+  .menu-screen {
+    align-items: flex-start;
+    padding: 12px 0;
   }
 
-  .menu-button {
-    min-height: 100px;
-  }
-
-  .menu-label {
-    font-size: 14px;
+  .menu-art {
+    border-radius: 14px;
+    box-shadow: 0 8px 30px #00000025;
   }
 }
