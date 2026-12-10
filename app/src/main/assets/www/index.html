@@ -5,187 +5,75 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
   <meta name="theme-color" content="#72c9ed">
-  <meta name="description" content="کلمه گنج، بازی جذاب پیدا کردن کلمات فارسی">
   <title>کلمه گنج</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-  <!-- صفحه خوش‌آمدگویی -->
-  <section id="welcome" class="welcome-screen">
-    <div class="welcome-content">
-      <div class="treasure-logo">💎</div>
-      <h1>کلمه گنج</h1>
-      <p>ماجراجویی در سرزمین واژه‌ها</p>
-      <button id="startBtn" class="primary-btn">شروع ماجراجویی</button>
-    </div>
-  </section>
 
-  <!-- برنامه اصلی -->
-  <main id="app" class="app hidden">
+  <main id="app">
+    <section id="menuScreen" class="menu-screen">
 
-    <!-- نوار بالایی -->
-    <header class="topbar">
-      <button id="profileBtn" class="top-item">
-        <span>👤</span>
-        <span>پروفایل</span>
-      </button>
+      <div class="menu-art">
+        <img
+          class="menu-background"
+          src="images/menu-background.png"
+          alt="منوی بازی کلمه گنج"
+        >
 
-      <div class="currency">
-        <span>🪙</span>
-        <strong id="coins">0</strong>
-        <button id="shopShortcut" aria-label="فروشگاه">+</button>
+        <!-- دکمه‌های بالای تصویر -->
+        <button id="profileBtn" class="hotspot profile" aria-label="پروفایل"></button>
+        <button id="coinBtn" class="hotspot coins" aria-label="سکه‌ها"></button>
+        <button id="settingsBtn" class="hotspot settings" aria-label="تنظیمات"></button>
+
+        <!-- دکمه‌های اصلی -->
+        <button id="startBtn" class="hotspot start" aria-label="شروع بازی"></button>
+        <button class="hotspot daily" data-page="daily" aria-label="بازی روزانه"></button>
+        <button class="hotspot master" data-page="master" aria-label="استاد کلمه"></button>
+
+        <!-- دکمه‌های پایین -->
+        <button class="hotspot shop" data-page="shop" aria-label="دکان"></button>
+        <button class="hotspot free" data-page="free" aria-label="سکه رایگان"></button>
+        <button class="hotspot stats" data-page="stats" aria-label="آمار من"></button>
       </div>
-
-      <button id="settingsBtn" class="icon-btn" aria-label="تنظیمات">⚙️</button>
-    </header>
-
-    <!-- تصویر اصلی منو -->
-    <section class="adventure-scene">
-      <div class="scene-sky">
-        <div class="sun"></div>
-        <div class="cloud cloud-a"></div>
-        <div class="cloud cloud-b"></div>
-        <div class="bird">🐦</div>
-      </div>
-
-      <div class="scene-mountains"></div>
-
-      <div class="palace">
-        <div class="palace-dome"></div>
-        <div class="palace-roof"></div>
-        <div class="palace-building">
-          <div class="palace-window"></div>
-          <div class="palace-window"></div>
-          <div class="palace-window"></div>
-          <div class="palace-door"></div>
-        </div>
-      </div>
-
-      <div class="hero-character hero-one">🧔🏻</div>
-      <div class="hero-character hero-two">👳🏻</div>
-
-      <div class="scene-ground"></div>
-
-      <div class="scene-caption">
-        <h2>سرزمین کلمات</h2>
-        <p>گنج پنهان را پیدا کن!</p>
-      </div>
-    </section>
-
-    <!-- اطلاعات مرحله -->
-    <section class="progress-card">
-      <div>
-        <span>مرحله فعلی</span>
-        <strong id="levelNo">۱</strong>
-      </div>
-      <div class="progress-track">
-        <div id="progressBar" class="progress-fill"></div>
-      </div>
-      <span id="progressText">۰٪</span>
-    </section>
-
-    <!-- منوی اصلی -->
-    <section class="main-menu">
-
-      <button class="menu-button menu-orange" data-page="levels">
-        <span class="menu-icon">🧩</span>
-        <span class="menu-label">مراحل بازی</span>
-        <small>ادامه ماجراجویی</small>
-      </button>
-
-      <button class="menu-button menu-blue" data-page="daily">
-        <span class="menu-icon">🌞</span>
-        <span class="menu-label">بازی روزانه</span>
-        <small>چالش‌های جدید</small>
-      </button>
-
-      <button class="menu-button menu-green" data-page="master">
-        <span class="menu-icon">🏆</span>
-        <span class="menu-label">استاد کلمه</span>
-        <small>مرحله‌های سخت</small>
-      </button>
-
-      <button class="menu-button menu-purple" data-page="free">
-        <span class="menu-icon">🎁</span>
-        <span class="menu-label">سکه رایگان</span>
-        <small>دریافت جایزه</small>
-      </button>
-
-      <button class="menu-button menu-red" data-page="shop">
-        <span class="menu-icon">🛍️</span>
-        <span class="menu-label">دکان</span>
-        <small>راهنما و پوسته‌ها</small>
-      </button>
-
-      <button class="menu-button menu-teal" data-page="stats">
-        <span class="menu-icon">📊</span>
-        <span class="menu-label">آمار من</span>
-        <small>رکوردهای بازی</small>
-      </button>
 
     </section>
 
     <!-- صفحه‌های داخلی -->
     <section id="page" class="content-page hidden">
       <header class="page-header">
-        <button id="homeBtn" class="back-btn">→</button>
-        <h2 id="pageTitle">صفحه بازی</h2>
-        <div class="header-coins">🪙 <span id="pageCoins">0</span></div>
+        <button id="homeBtn" class="back-btn">بازگشت ←</button>
+        <h2 id="pageTitle">کلمه گنج</h2>
+        <span class="coin-display">🪙 <span id="coins">0</span></span>
       </header>
-
       <div id="pageContent" class="page-content"></div>
     </section>
 
-    <!-- بخش بازی -->
-    <section id="gameScreen" class="game-screen hidden">
-      <header class="game-header">
-        <button id="gameBackBtn" class="back-btn">→</button>
-        <div>مرحله <strong id="gameLevel">۱</strong></div>
-        <div>🪙 <strong id="gameCoins">0</strong></div>
+    <!-- محیط بازی -->
+    <section id="gameScreen" class="content-page hidden">
+      <header class="page-header">
+        <button id="gameBackBtn" class="back-btn">بازگشت ←</button>
+        <h2>مرحله <span id="levelNo">1</span></h2>
+        <span class="coin-display">🪙 <span id="gameCoins">0</span></span>
       </header>
-
-      <div class="game-status">
-        <span>کلمه‌های پیدا شده</span>
-        <strong id="foundCount">۰ / ۰</strong>
-      </div>
-
-      <div id="wordBoards" class="word-boards"></div>
-
-      <div id="currentWord" class="current-word">کلمه خود را بساز</div>
-
-      <div id="letterWheel" class="letter-wheel"></div>
-
-      <div class="game-tools">
-        <button data-hint="letter">💡 یک حرف</button>
-        <button data-hint="remove">🧹 حذف حروف</button>
-        <button data-hint="word">✨ نمایش کلمه</button>
-      </div>
-
-      <button id="clearLettersBtn" class="clear-btn">پاک کردن انتخاب</button>
+      <div id="gameContent" class="page-content"></div>
     </section>
 
-    <!-- پروفایل -->
+    <!-- پروفایل و تنظیمات -->
     <section id="profileScreen" class="content-page hidden">
       <header class="page-header">
-        <button id="profileBackBtn" class="back-btn">→</button>
-        <h2>پروفایل بازیکن</h2>
+        <button id="profileBackBtn" class="back-btn">بازگشت ←</button>
+        <h2>پروفایل</h2>
       </header>
       <div id="profileContent" class="page-content"></div>
     </section>
 
-    <!-- تنظیمات -->
     <section id="settingsScreen" class="content-page hidden">
       <header class="page-header">
-        <button id="settingsBackBtn" class="back-btn">→</button>
+        <button id="settingsBackBtn" class="back-btn">بازگشت ←</button>
         <h2>تنظیمات</h2>
       </header>
       <div id="settingsContent" class="page-content"></div>
     </section>
-
-    <footer class="app-footer">
-      کلمه گنج
-    </footer>
   </main>
 
   <script src="app.js"></script>
