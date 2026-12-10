@@ -1,222 +1,1474 @@
+/* ==========================================
+   KALAME GANJ
+   Main stylesheet
+   Version 2.0
+   ========================================== */
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+/* ==========================================
+   01. RESET AND ROOT
+   ========================================== */
+
+:root {
+    --green-dark: #267747;
+    --green: #45a968;
+    --green-light: #8bd3a0;
+    --green-pale: #e8f8e9;
+
+    --yellow: #ffd75e;
+    --orange: #f49b43;
+    --red: #ef6969;
+    --blue: #65b9ed;
+    --purple: #a88be8;
+
+    --brown: #815238;
+    --brown-dark: #563a2c;
+
+    --text: #354c3c;
+    --text-light: #78907d;
+
+    --white: #ffffff;
+    --cream: #fffdf3;
+
+    --shadow:
+        0 5px 0 rgba(38, 94, 56, 0.13),
+        0 8px 18px rgba(35, 82, 49, 0.10);
+
+    --radius-small: 12px;
+    --radius-medium: 18px;
+    --radius-large: 25px;
+
+    --transition: 0.25s ease;
 }
 
-html, body {
-  margin: 0;
-  min-height: 100%;
-  background: #f5e8ca;
-  font-family: Tahoma, Arial, sans-serif;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  overflow-x: hidden;
+    min-height: 100vh;
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            #e9f9d9,
+            transparent 35%
+        ),
+        linear-gradient(
+            180deg,
+            #bcebc5,
+            #e8f5d9 55%,
+            #d5edc6
+        );
+
+    color: var(--text);
+    font-family: Tahoma, Arial, sans-serif;
+    direction: rtl;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
 }
 
 button {
-  font: inherit;
-  border: 0;
-  cursor: pointer;
+    font: inherit;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
 }
 
-button:active {
-  transform: scale(.97);
+button:focus-visible {
+    outline: 3px solid #286fbd;
+    outline-offset: 3px;
 }
-
-.hidden {
-  display: none !important;
-}
-
-/* صفحه اصلی */
 
 #app {
-  width: 100%;
-  min-height: 100vh;
+    width: 100%;
+    max-width: 760px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 12px;
+    position: relative;
 }
 
-.menu-screen {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  background: #79c9e9;
+/* ==========================================
+   02. COMMON ELEMENTS
+   ========================================== */
+
+.hidden {
+    display: none !important;
 }
 
-.menu-art {
-  position: relative;
-  width: min(100%, 460px);
-  aspect-ratio: 4 / 7;
-  overflow: hidden;
-  flex-shrink: 0;
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 20px 3px 12px;
 }
 
-.menu-background {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  object-fit: fill;
-  user-select: none;
-  pointer-events: none;
+.section-heading h2 {
+    font-size: 16px;
+    font-weight: 900;
+    color: #315b3c;
 }
 
-/* دکمه‌های نامرئی روی تصویر */
-
-.hotspot {
-  position: absolute;
-  z-index: 5;
-  display: block;
-  padding: 0;
-  margin: 0;
-  background: transparent;
-  border: 0;
-  border-radius: 18px;
-  touch-action: manipulation;
-  outline: none;
+.section-heading small {
+    color: var(--text-light);
+    font-size: 10px;
 }
 
-/* محدوده پروفایل */
-
-.profile {
-  left: 3%;
-  top: 1%;
-  width: 36%;
-  height: 8.5%;
+.info-card {
+    padding: 20px;
+    border-radius: var(--radius-medium);
+    background: white;
+    box-shadow: var(--shadow);
+    text-align: center;
+    line-height: 2;
 }
 
-/* محدوده سکه */
+/* ==========================================
+   03. TOP BAR
+   ========================================== */
 
-.coins {
-  left: 56%;
-  top: 1%;
-  width: 28%;
-  height: 6%;
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 9px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 21px;
+    box-shadow: var(--shadow);
+    position: relative;
+    z-index: 20;
 }
 
-/* تنظیمات */
-
-.settings {
-  left: 86%;
-  top: 1%;
-  width: 12%;
-  height: 7%;
+.profile-box {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 5px;
+    background: transparent;
+    color: var(--text);
+    text-align: right;
+    min-width: 0;
 }
 
-/* شروع بازی */
-
-.start {
-  left: 21%;
-  top: 44.8%;
-  width: 58%;
-  height: 10%;
+.profile-avatar {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #ffe49a, #f6b957);
+    border: 2px solid white;
+    box-shadow: 0 3px 8px #c9b77c;
+    font-size: 24px;
 }
 
-/* بازی روزانه */
-
-.daily {
-  left: 21%;
-  top: 55.8%;
-  width: 58%;
-  height: 8.5%;
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
 }
 
-/* استاد کلمه */
-
-.master {
-  left: 21%;
-  top: 65%;
-  width: 58%;
-  height: 8.5%;
+.profile-info strong {
+    font-size: 12px;
+    color: #315c3d;
 }
 
-/* سه دکمه پایین */
-
-.shop {
-  left: 13%;
-  top: 83%;
-  width: 24%;
-  height: 13%;
+.profile-info small {
+    font-size: 9px;
+    color: #829487;
 }
 
-.free {
-  left: 38%;
-  top: 83%;
-  width: 24%;
-  height: 13%;
+#playerRank {
+    color: #d28b30;
 }
 
-.stats {
-  left: 63%;
-  top: 83%;
-  width: 24%;
-  height: 13%;
+.topbar-resources {
+    display: flex;
+    align-items: center;
+    gap: 7px;
 }
 
-/* افکت لمس برای بررسی و استفاده */
-
-.hotspot:active {
-  background: #ffffff22;
-  outline: 2px solid #ffffff88;
+.coin-box,
+.energy-box {
+    min-height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 5px 8px;
+    border-radius: 13px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
-/* صفحات داخلی */
+.coin-box {
+    background: #fff3c6;
+    border: 1px solid #f4d67b;
+    color: #95620a;
+}
+
+.energy-box {
+    background: #ffe7e7;
+    border: 1px solid #f7c1c1;
+    color: #bd5353;
+}
+
+.coin-box button {
+    width: 23px;
+    height: 23px;
+    border-radius: 8px;
+    background: #f4b934;
+    color: white;
+    font-weight: 900;
+    font-size: 17px;
+    line-height: 1;
+}
+
+.settings-btn {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #e9f2ec;
+    color: #477653;
+    font-size: 21px;
+    transition: transform var(--transition);
+}
+
+.settings-btn:active {
+    transform: rotate(35deg) scale(0.92);
+}
+
+/* ==========================================
+   04. ANNOUNCEMENT
+   ========================================== */
+
+.announcement {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 2px;
+    padding: 10px 13px;
+    border-radius: 13px;
+    background: #fff7d9;
+    border: 1px solid #f3df9b;
+    color: #89652a;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   05. VILLAGE SCENE
+   ========================================== */
+
+.village {
+    height: 390px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border-radius: 25px;
+    isolation: isolate;
+
+    background:
+        linear-gradient(
+            180deg,
+            #83d2f4 0%,
+            #b9e9f7 48%,
+            #b9e5a1 49%,
+            #6ebd65 100%
+        );
+
+    box-shadow:
+        inset 0 -7px 0 rgba(48, 113, 54, 0.14),
+        0 7px 18px rgba(43, 93, 55, 0.18);
+}
+
+/* Sky */
+
+.sky {
+    position: absolute;
+    inset: 0;
+    z-index: -3;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    top: 25px;
+    left: 28px;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #ffdc6b;
+    box-shadow:
+        0 0 0 8px rgba(255, 226, 111, 0.25),
+        0 0 35px rgba(255, 221, 102, 0.6);
+    font-size: 34px;
+    animation: sunGlow 4s ease-in-out infinite;
+}
+
+.cloud {
+    position: absolute;
+    font-size: 43px;
+    opacity: 0.85;
+    filter: drop-shadow(0 3px 2px rgba(50, 90, 110, 0.08));
+}
+
+.cloud-one {
+    top: 35px;
+    right: 12%;
+    animation: cloudMove 18s linear infinite alternate;
+}
+
+.cloud-two {
+    top: 85px;
+    right: 52%;
+    font-size: 32px;
+    animation: cloudMove 24s linear infinite alternate-reverse;
+}
+
+.cloud-three {
+    top: 18px;
+    right: 75%;
+    font-size: 28px;
+    animation: cloudMove 21s linear infinite alternate;
+}
+
+.bird {
+    position: absolute;
+    top: 100px;
+    left: 42%;
+    font-size: 22px;
+    animation: birdFly 7s ease-in-out infinite;
+}
+
+/* Mountains */
+
+.mountains {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 145px;
+    height: 130px;
+    z-index: -2;
+}
+
+.mountain {
+    position: absolute;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    border-left: 85px solid transparent;
+    border-right: 85px solid transparent;
+    border-bottom: 130px solid #91bd9c;
+    filter: drop-shadow(0 4px 0 rgba(52, 119, 72, 0.12));
+}
+
+.mountain-one {
+    right: -20px;
+    border-bottom-color: #9bc8a6;
+}
+
+.mountain-two {
+    right: 23%;
+    transform: scale(0.85);
+    border-bottom-color: #81b895;
+}
+
+.mountain-three {
+    left: 18%;
+    transform: scale(1.1);
+    border-bottom-color: #a4cda5;
+}
+
+.mountain-four {
+    left: -45px;
+    transform: scale(0.8);
+    border-bottom-color: #80b68d;
+}
+
+/* Hills */
+
+.hills {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 190px;
+    z-index: -1;
+}
+
+.hill {
+    position: absolute;
+    border-radius: 50% 50% 0 0;
+}
+
+.hill-one {
+    width: 120%;
+    height: 145px;
+    right: -35%;
+    bottom: -55px;
+    background: #70c66f;
+    transform: rotate(-5deg);
+}
+
+.hill-two {
+    width: 100%;
+    height: 125px;
+    left: -30%;
+    bottom: -45px;
+    background: #86d477;
+    transform: rotate(7deg);
+}
+
+.hill-three {
+    width: 100%;
+    height: 100px;
+    left: 20%;
+    bottom: -60px;
+    background: #5cb65e;
+}
+
+/* ==========================================
+   06. VILLAGE BUILDINGS
+   ========================================== */
+
+.village-buildings {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+}
+
+.building {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    width: 100px;
+    min-height: 95px;
+    padding: 7px 4px;
+
+    border-radius: 17px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+
+    color: #355a3d;
+    text-shadow: 0 1px 1px rgba(255, 255, 255, 0.65);
+
+    transition:
+        transform var(--transition),
+        background var(--transition),
+        box-shadow var(--transition);
+}
+
+.building:hover {
+    background: rgba(255, 255, 255, 0.34);
+    transform: translateY(-5px);
+}
+
+.building:active {
+    transform: scale(0.92);
+}
+
+.building-icon {
+    font-size: 43px;
+    line-height: 1.3;
+    filter: drop-shadow(0 5px 3px rgba(45, 79, 43, 0.18));
+}
+
+.building strong {
+    font-size: 11px;
+    font-weight: 900;
+}
+
+.building small {
+    font-size: 9px;
+    color: #426b46;
+}
+
+.house {
+    top: 105px;
+    right: 4%;
+}
+
+.library {
+    top: 170px;
+    right: 35%;
+}
+
+.shop-building {
+    top: 100px;
+    left: 4%;
+}
+
+.castle {
+    top: 20px;
+    left: 35%;
+}
+
+.reward-building {
+    top: 230px;
+    left: 5%;
+}
+
+/* ==========================================
+   07. VILLAGE PATH
+   ========================================== */
+
+.village-path {
+    position: absolute;
+    width: 170%;
+    height: 110px;
+    left: -35%;
+    bottom: -80px;
+    z-index: 2;
+
+    background: #d9bb86;
+    border: 5px solid #c69b66;
+    border-radius: 50%;
+
+    transform: rotate(-8deg);
+
+    box-shadow:
+        inset 0 5px 0 rgba(255, 255, 255, 0.24),
+        0 -3px 0 rgba(120, 93, 54, 0.12);
+}
+
+.path-stone {
+    position: absolute;
+    width: 15px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f0d5a2;
+}
+
+.stone-one {
+    top: 22px;
+    right: 20%;
+}
+
+.stone-two {
+    top: 48px;
+    right: 45%;
+}
+
+.stone-three {
+    top: 18px;
+    left: 30%;
+}
+
+.stone-four {
+    top: 55px;
+    left: 12%;
+}
+
+/* ==========================================
+   08. DECORATIONS
+   ========================================== */
+
+.village-decoration {
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    right: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    z-index: 6;
+    pointer-events: none;
+}
+
+.village-decoration span {
+    font-size: 26px;
+    filter: drop-shadow(0 3px 2px rgba(30, 80, 30, 0.2));
+}
+
+.village-decoration span:nth-child(even) {
+    font-size: 19px;
+}
+
+/* ==========================================
+   09. GUIDE CHARACTER
+   ========================================== */
+
+.village-guide {
+    position: absolute;
+    bottom: 47px;
+    right: 36%;
+    z-index: 8;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    pointer-events: none;
+}
+
+.guide-character {
+    font-size: 37px;
+    animation: guideFloat 3s ease-in-out infinite;
+}
+
+.guide-message {
+    max-width: 150px;
+    padding: 8px 10px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(30, 75, 40, 0.15);
+    position: relative;
+}
+
+.guide-message::after {
+    content: "";
+    position: absolute;
+    right: -6px;
+    top: 18px;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 7px solid white;
+}
+
+.guide-message strong {
+    display: block;
+    font-size: 9px;
+    color: #418151;
+    margin-bottom: 4px;
+}
+
+.guide-message p {
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   10. GAME TITLE
+   ========================================== */
+
+.game-title {
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9;
+
+    width: max-content;
+    max-width: 85%;
+    text-align: center;
+    padding: 8px 17px;
+
+    background: rgba(255, 255, 255, 0.85);
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 17px;
+
+    box-shadow: 0 5px 14px rgba(45, 85, 48, 0.13);
+}
+
+.game-title h1 {
+    font-size: 21px;
+    font-weight: 1000;
+    color: #34834d;
+    text-shadow: 0 2px 0 #d8f4d5;
+}
+
+.game-title p {
+    margin-top: 4px;
+    font-size: 9px;
+    color: #718e73;
+}
+
+.title-icon {
+    font-size: 19px;
+}
+
+/* ==========================================
+   11. PROGRESS CARD
+   ========================================== */
+
+.progress-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 15px;
+    padding: 15px;
+
+    background: white;
+    border: 1px solid #e5f0df;
+    border-radius: 19px;
+    box-shadow: var(--shadow);
+
+    position: relative;
+}
+
+.progress-info,
+.progress-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.progress-info small,
+.progress-details small {
+    color: #91a293;
+    font-size: 10px;
+}
+
+.progress-info strong,
+.progress-details strong {
+    color: #3e784c;
+    font-size: 13px;
+}
+
+.progress-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: #e8f5d8;
+    border-radius: 14px;
+    font-size: 23px;
+}
+
+.progress-bar {
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 8px;
+    background: #e9f0e7;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #8bdc78, #42ac65);
+    transition: width 0.5s ease;
+}
+
+/* ==========================================
+   12. DAILY MISSION
+   ========================================== */
+
+.daily-mission {
+    margin-top: 20px;
+}
+
+.mission-badge {
+    padding: 5px 9px;
+    border-radius: 10px;
+    background: #fff0c9;
+    color: #b7832d;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.mission-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px;
+    background: white;
+    border: 1px solid #f2e8c8;
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+}
+
+.mission-icon {
+    width: 45px;
+    height: 45px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #fff1ca;
+    font-size: 24px;
+}
+
+.mission-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.mission-info strong {
+    display: block;
+    color: #526a46;
+    font-size: 11px;
+}
+
+.mission-info small {
+    display: block;
+    margin-top: 5px;
+    color: #9ba99a;
+    font-size: 9px;
+}
+
+.mission-progress {
+    height: 6px;
+    margin-top: 9px;
+    background: #edf0e6;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.mission-progress-fill {
+    width: 0%;
+    height: 100%;
+    background: #79c66e;
+    border-radius: inherit;
+}
+
+.mission-reward {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: #b78223;
+    font-size: 12px;
+}
+
+/* ==========================================
+   13. MAIN MENU
+   ========================================== */
+
+.main-menu-section {
+    margin-top: 22px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.menu-card {
+    min-height: 125px;
+    padding: 13px;
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 6px;
+
+    border-radius: 19px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: var(--shadow);
+
+    text-align: right;
+    color: #fff;
+
+    transition:
+        transform var(--transition),
+        filter var(--transition),
+        box-shadow var(--transition);
+}
+
+.menu-card::before {
+    content: "";
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    left: -30px;
+    top: -35px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.menu-card::after {
+    content: "";
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    left: 20px;
+    bottom: -40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.11);
+}
+
+.menu-card:active {
+    transform: scale(0.95);
+    filter: brightness(0.95);
+}
+
+.menu-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 25px;
+    position: relative;
+    z-index: 1;
+}
+
+.menu-title {
+    font-size: 13px;
+    font-weight: 900;
+    position: relative;
+    z-index: 1;
+}
+
+.menu-card small {
+    font-size: 9px;
+    opacity: 0.88;
+    position: relative;
+    z-index: 1;
+}
+
+.menu-arrow {
+    position: absolute;
+    left: 12px;
+    bottom: 13px;
+    font-size: 19px;
+    opacity: 0.75;
+}
+
+.main-card {
+    background: linear-gradient(135deg, #42b77a, #238c60);
+}
+
+.daily-card {
+    background: linear-gradient(135deg, #ffbd58, #ec8b37);
+}
+
+.master-card {
+    background: linear-gradient(135deg, #a58be9, #7657c6);
+}
+
+.reward-card {
+    background: linear-gradient(135deg, #f17d86, #dc5367);
+}
+
+.shop-card {
+    background: linear-gradient(135deg, #5db9dc, #398fc3);
+}
+
+.stats-card {
+    background: linear-gradient(135deg, #65bd9d, #379c7a);
+}
+
+.friends-card {
+    background: linear-gradient(135deg, #e59bca, #c76eaa);
+}
+
+.leaderboard-card {
+    background: linear-gradient(135deg, #e7b64f, #c78c2f);
+}
+
+/* ==========================================
+   14. NEWS
+   ========================================== */
+
+.news-section {
+    margin-top: 23px;
+}
+
+.news-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 17px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.news-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e9f5ff;
+    font-size: 22px;
+}
+
+.news-card strong {
+    display: block;
+    font-size: 11px;
+    color: #507457;
+}
+
+.news-card p {
+    margin-top: 5px;
+    font-size: 9px;
+    color: #92a294;
+    line-height: 1.8;
+}
+
+/* ==========================================
+   15. FOOTER
+   ========================================== */
+
+.game-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 25px 10px 15px;
+    color: #77917b;
+    font-size: 10px;
+    text-align: center;
+}
+
+.game-footer strong {
+    color: #478353;
+    font-size: 14px;
+}
+
+.game-footer small {
+    color: #a0b09e;
+    font-size: 9px;
+}
+
+/* ==========================================
+   16. CONTENT PAGES
+   ========================================== */
 
 .content-page {
-  width: min(100% - 24px, 460px);
-  min-height: 300px;
-  margin: 16px auto;
-  padding: 15px;
-  background: #fffaf0;
-  border: 2px solid #e8d5a9;
-  border-radius: 20px;
-  box-shadow: 0 5px 15px #76552a20;
+    min-height: calc(100vh - 24px);
+    padding: 12px;
+    border-radius: 23px;
+    background: #f3f9ed;
+    box-shadow: var(--shadow);
+    animation: pageEnter 0.3s ease;
 }
 
 .page-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+    min-height: 57px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 16px;
+    background: white;
+    box-shadow: 0 3px 10px rgba(40, 80, 40, 0.07);
 }
 
 .page-header h2 {
-  flex: 1;
-  font-size: 17px;
-  color: #82501f;
-  text-align: center;
+    font-size: 14px;
+    color: #3b764b;
+    text-align: center;
+    flex: 1;
 }
 
 .back-btn {
-  padding: 10px 13px;
-  color: white;
-  background: #9c805e;
-  border-radius: 11px;
-  font-size: 13px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    background: #e5f2e3;
+    color: #477c4f;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.back-btn:active {
+    transform: scale(0.94);
 }
 
 .coin-display {
-  color: #a56b13;
-  font-weight: bold;
-  font-size: 13px;
+    padding: 8px;
+    border-radius: 10px;
+    background: #fff3ca;
+    color: #a8791e;
+    font-size: 11px;
+    white-space: nowrap;
 }
 
 .page-content {
-  padding: 15px 0;
-  line-height: 2;
+    padding: 16px 4px;
+    line-height: 1.9;
 }
+
+/* ==========================================
+   17. PROFILE
+   ========================================== */
+
+.profile-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 15px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #d9f1d6, #b3e4bd);
+    text-align: center;
+}
+
+.profile-large-avatar {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    border-radius: 28px;
+    background: #fff0bd;
+    border: 4px solid white;
+    box-shadow: var(--shadow);
+    font-size: 45px;
+}
+
+.profile-hero h2 {
+    margin-top: 12px;
+    color: #36764b;
+    font-size: 17px;
+}
+
+.profile-hero p {
+    color: #75947b;
+    font-size: 11px;
+}
+
+.profile-hero span {
+    margin-top: 10px;
+    padding: 6px 13px;
+    border-radius: 20px;
+    background: white;
+    color: #a47b32;
+    font-size: 10px;
+}
+
+.profile-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.profile-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 14px 5px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: var(--shadow);
+}
+
+.profile-stat span {
+    font-size: 22px;
+}
+
+.profile-stat strong {
+    font-size: 15px;
+    color: #438250;
+}
+
+.profile-stat small {
+    font-size: 9px;
+    color: #899d8c;
+    text-align: center;
+}
+
+/* ==========================================
+   18. SETTINGS
+   ========================================== */
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.setting-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 15px;
+    background: white;
+    box-shadow: var(--shadow);
+    font-size: 12px;
+    color: #56735b;
+}
+
+.setting-item button {
+    min-width: 65px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: #e3f3df;
+    color: #3f8050;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   19. MESSAGE BOX
+   ========================================== */
+
+.message-box {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+    background: rgba(25, 53, 34, 0.48);
+    backdrop-filter: blur(4px);
+}
+
+.message-content {
+    width: 100%;
+    max-width: 320px;
+    padding: 25px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+
+    background: white;
+    border-radius: 23px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+    text-align: center;
+    animation: messageEnter 0.25s ease;
+}
+
+#messageIcon {
+    font-size: 38px;
+}
+
+#messageText {
+    color: #4d6f53;
+    font-size: 13px;
+    line-height: 2;
+}
+
+#messageCloseBtn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 13px;
+    background: #48ad6b;
+    color: white;
+    font-weight: bold;
+}
+
+/* ==========================================
+   20. ANIMATIONS
+   ========================================== */
+
+@keyframes sunGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 221, 102, 0.45);
+    }
+
+    50% {
+        box-shadow: 0 0 38px rgba(255, 221, 102, 0.8);
+    }
+}
+
+@keyframes cloudMove {
+    from {
+        translate: -8px 0;
+    }
+
+    to {
+        translate: 12px 0;
+    }
+}
+
+@keyframes birdFly {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+
+    50% {
+        transform: translate(-25px, -10px);
+    }
+}
+
+@keyframes guideFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes messageEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ==========================================
+   21. RESPONSIVE: SMALL PHONES
+   ========================================== */
+
+@media (max-width: 380px) {
+
+    #app {
+        padding: 8px;
+    }
+
+    .topbar {
+        gap: 5px;
+        padding: 7px;
+    }
+
+    .profile-avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+
+    .profile-info strong {
+        font-size: 10px;
+    }
+
+    .profile-info small {
+        font-size: 8px;
+    }
+
+    .coin-box,
+    .energy-box {
+        padding: 5px;
+        font-size: 10px;
+    }
+
+    .settings-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .village {
+        height: 350px;
+    }
+
+    .building {
+        width: 83px;
+        min-height: 82px;
+    }
+
+    .building-icon {
+        font-size: 34px;
+    }
+
+    .building strong {
+        font-size: 9px;
+    }
+
+    .building small {
+        font-size: 8px;
+    }
+
+    .game-title h1 {
+        font-size: 18px;
+    }
+
+    .menu-card {
+        min-height: 112px;
+        padding: 10px;
+    }
+
+    .menu-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 22px;
+    }
+
+    .menu-title {
+        font-size: 11px;
+    }
+}
+
+/* ==========================================
+   22. RESPONSIVE: LARGE SCREENS
+   ========================================== */
 
 @media (min-width: 600px) {
-  .menu-screen {
-    align-items: flex-start;
-    padding: 12px 0;
-  }
 
-  .menu-art {
-    border-radius: 14px;
-    box-shadow: 0 8px 30px #00000025;
-  }
+    #app {
+        padding: 20px;
+    }
+
+    .village {
+        height: 470px;
+    }
+
+    .building {
+        transform: scale(1.12);
+    }
+
+    .building:hover {
+        transform: scale(1.12) translateY(-5px);
+    }
+
+    .game-title h1 {
+        font-size: 27px;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .menu-card {
+        min-height: 140px;
+    }
+
+    .menu-title {
+        font-size: 14px;
+    }
 }
+
+/* ==========================================
+   23. REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================
+   END OF KALAME GANJ STYLESHEET
+   ========================================== */
