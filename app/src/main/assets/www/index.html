@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#f7efd9">
+  <title>کلمه گنج</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="welcome" class="welcome">
+    <div class="brand-mark">گ</div>
+    <h1>کلمه گنج</h1>
+    <p>گنج واژه‌ها منتظر توست!</p>
+    <button id="startBtn" class="primary">شروع بازی</button>
+  </div>
+
+  <main id="app" class="hidden">
+    <header class="topbar">
+      <div class="coin">🪙 <span id="coins">0</span></div>
+      <div class="level">مرحله <span id="levelNo">1</span></div>
+      <button id="settingsBtn" class="round" aria-label="تنظیمات">⚙</button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-art">🏡</div>
+      <h2>به کلمه گنج خوش آمدی</h2>
+      <p>حروف را به هم وصل کن و کلمه‌ها را پیدا کن.</p>
+    </section>
+
+    <section class="menu-grid">
+      <button class="menu-card" data-page="levels"><span>🧩</span><b>مراحل بازی</b><small>ادامه ماجراجویی</small></button>
+      <button class="menu-card" data-page="daily"><span>🌞</span><b>بازی روزانه</b><small>چالش هر روز</small></button>
+      <button class="menu-card" data-page="master"><span>🏆</span><b>استاد کلمه</b><small>مرحله‌های سخت</small></button>
+      <button class="menu-card" data-page="free"><span>🎁</span><b>سکه رایگان</b><small>جایزه بگیر</small></button>
+      <button class="menu-card" data-page="shop"><span>🛍️</span><b>دکان</b><small>راهنما و ظاهرها</small></button>
+      <button class="menu-card" data-page="stats"><span>📊</span><b>آمار من</b><small>رکوردها</small></button>
+    </section>
+
+    <section id="page" class="panel hidden">
+      <button id="homeBtn" class="back">← بازگشت</button>
+      <h2 id="pageTitle"></h2>
+      <div id="pageContent"></div>
+    </section>
+    <footer>کلمه گنج · نسخه آزمایشی</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
